@@ -1,0 +1,99 @@
+# ---------------------------------------------------------------------------
+#  FastHoppers configuration
+#  Apply changes with /fasthoppers reload (alias /fh reload).
+#  20 ticks = 1 second.
+# ---------------------------------------------------------------------------
+
+# Master switch. false = the plugin does nothing (hoppers behave like vanilla).
+enabled: true
+
+# Default settings for every world. Any of these can be overridden per world
+# under "world-overrides" further down.
+settings:
+
+  # ---- Bulk transfer engine ------------------------------------------------
+  # Every "interval-ticks" ticks each hopper moves up to "amount" items:
+  # it pushes into the container it faces, then pulls from the container
+  # (or the dropped items) above it.
+  # Vanilla hoppers move 1 item every 8 ticks (2.5 items/second).
+  #   interval-ticks: 8, amount: 8   -> 20 items/second
+  #   interval-ticks: 1, amount: 64  -> 1280 items/second (a full stack per tick)
+  # The vanilla hopper keeps working alongside this engine, so its own
+  # transfers come on top of these numbers.
+  interval-ticks: 8
+  amount: 8
+
+  # Which transfers the bulk engine performs.
+  push: true                 # hopper -> container it points into
+  pull-containers: true      # container above -> hopper
+  pull-item-entities: true   # dropped items above -> hopper
+
+  # Allow one transfer to take items from several slots/stacks until "amount"
+  # is reached. false = like vanilla, only the first movable stack is used.
+  multi-slot: true
+
+  # Also feed/empty furnaces, blast furnaces and smokers with the bulk engine
+  # (top -> input slot, side -> fuel slot, bottom <- output slot).
+  furnaces: true
+
+  # Hoppers powered by redstone stay locked, like vanilla.
+  respect-redstone: true
+
+  # Only run hoppers in chunks the server is actually ticking (like vanilla).
+  only-ticking-chunks: true
+
+  # ---- Vanilla hopper speed ------------------------------------------------
+  # Caps the cooldown of the vanilla hopper logic, in ticks. -1 = leave vanilla
+  # untouched. 1 = vanilla hoppers move 1 item every tick.
+  # Vanilla logic handles every block (brewing stands, composters, crafters,
+  # minecarts, ...) that the bulk engine leaves alone, so lowering this speeds
+  # those up too. Costs a little more CPU because it runs every tick.
+  vanilla-interval: -1
+
+  # ---- Filters -------------------------------------------------------------
+  # Only speed up hoppers that carry this exact custom name (rename one in an
+  # anvil). Empty = every hopper is fast.
+  required-name: ""
+
+  # Items the bulk engine never moves (vanilla logic still moves them).
+  # Use Bukkit material names, e.g. [DIAMOND, NETHERITE_INGOT].
+  item-blacklist: []
+
+# Which worlds the plugin runs in.
+#   blacklist = every world except the ones listed
+#   whitelist = only the worlds listed
+worlds:
+  mode: blacklist
+  list: []
+
+# Per-world overrides. Only list the keys you want to change; the rest are
+# taken from "settings" above.
+world-overrides: {}
+#  world_nether:
+#    interval-ticks: 4
+#    amount: 16
+#  world_the_end:
+#    pull-item-entities: false
+
+performance:
+  # Fire InventoryMoveItemEvent / InventoryPickupItemEvent for every bulk
+  # transfer so protection, logging and filter plugins can see and cancel
+  # them. Turning this off is faster but those plugins are then bypassed.
+  fire-events: true
+
+  # Hoppers are discovered when chunks load and when players place them.
+  # Hoppers created another way (WorldEdit, /setblock, structures) are picked
+  # up by this periodic rescan of loaded chunks. 0 = never rescan.
+  rescan-interval-seconds: 60
+
+# Command messages. MiniMessage format: https://docs.advntr.dev/minimessage/format
+# Placeholders are written as <name>.
+messages:
+  no-permission: "<red>You don't have permission to do that."
+  usage: "<gray>Usage: /<label> \\<reload|info|rescan>"
+  reloaded: "<green>Configuration reloaded."
+  rescanned: "<green>Rescan complete: <count> hoppers tracked."
+  info-header: "<gray>Tracked hoppers: <white><total>"
+  info-world: "<gray> - <white><world></white>: <hoppers> hoppers, <status>"
+  info-world-enabled: "<green>every <interval> ticks, <amount> items"
+  info-world-disabled: "<red>disabled"

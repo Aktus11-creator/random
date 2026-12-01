@@ -1,0 +1,16 @@
+name: FastHoppers
+version: '${project.version}'
+main: me.aktus11.fasthoppers.FastHoppersPlugin
+api-version: '26.2'
+author: Aktus1_1
+description: Configurable faster hoppers.
+commands:
+  fasthoppers:
+    description: Manage FastHoppers.
+    usage: /<command> <reload|info|rescan>
+    aliases: [fh]
+    permission: fasthoppers.admin
+permissions:
+  fasthoppers.admin:
+    description: Use /fasthoppers.
+    default: op
