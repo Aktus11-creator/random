@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+# Test server from ./gradlew runServer
+run/
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+# OS
+.DS_Store
