@@ -1,0 +1,108 @@
+# =============================================================================
+#  CoreSMP messages - MiniMessage format: https://docs.advntr.dev/minimessage/format
+#
+#  <prefix> works in every message. Other <tags> are listed per message.
+#  Set a chat message to '' to disable it. New keys are added automatically
+#  when CoreSMP updates; your edits are kept.
+# =============================================================================
+prefix: '<gradient:#5ee7df:#b490ca><bold>CoreSMP</bold></gradient> <dark_gray>»</dark_gray> '
+
+general:
+  no-permission: '<prefix><red>You do not have permission to do that.'
+  player-only: '<prefix><red>Only players can use this.'
+  player-not-found: '<prefix><red>No player named <white><player></white> has played here.'
+  invalid-amount: '<prefix><red><white><input></white> is not a valid amount. Examples: <white>10</white>, <white>2.50</white>, <white>1.5k</white>'
+  reloaded: '<prefix><green>Configuration and messages reloaded.'
+  reload-failed: '<prefix><red>Reload failed: <white><error></white>. See the console.'
+  version: '<prefix><gray>CoreSMP <white><version></white>, modules: <white><modules></white>'
+  internal-error: '<prefix><red>Something went wrong. Please tell an admin.'
+  data-load-failed: '<red>CoreSMP could not load your player data. Please try again in a moment.'
+  dialog-expired: '<prefix><red>That dialog has expired. Please open it again.'
+  dialog-invalid: '<prefix><red>That input was not valid.'
+
+menu:
+  back-name: '<yellow>« Back'
+  back-lore: ['<gray>Return to the previous menu']
+  close-name: '<red>Close'
+  previous-name: '<yellow>« Previous page'
+  next-name: '<yellow>Next page »'
+  page-name: '<white>Page <page> of <pages>'
+  page-lore: ['<gray><entries> entries']
+  empty-name: '<gray>Nothing here yet'
+
+economy:
+  balance-self: '<prefix><gray>Your balance: <green><balance></green>'
+  balance-other: '<prefix><gray><white><player></white> has <green><balance></green>'
+  insufficient-funds: '<prefix><red>You do not have enough money. Balance: <white><balance></white>'
+  wallet:
+    title: '<dark_gray>Wallet'
+    balance-name: '<gold><bold>Your balance'
+    balance-lore:
+      - '<gray>You have <green><balance></green>'
+      - '<gray>Leaderboard rank: <white><rank></white>'
+    pay-name: '<green><bold>Pay a player'
+    pay-lore: ['<gray>Send money to an online player']
+    pay-no-permission-lore: ['<red>You cannot send money']
+    baltop-name: '<yellow><bold>Richest players'
+    baltop-lore: ['<gray>Open the balance leaderboard']
+    history-name: '<aqua><bold>Transaction history'
+    history-lore: ['<gray>Your most recent payments']
+  pay:
+    title: 'Send money'
+    body: '<gray>Your balance: <green><balance></green>'
+    recipient-label: 'Recipient'
+    amount-label: 'Amount (e.g. 25, 2.50, 1.5k)'
+    next-button: '<green>Continue'
+    cancel-button: '<red>Cancel'
+    confirm-title: 'Confirm payment'
+    confirm-body: '<gray>Send <green><amount></green> to <white><player></white>?'
+    confirm-button: '<green>Send'
+    back-button: '<gray>Back'
+    error-invalid-amount: '<red>Enter a valid amount, e.g. 25 or 2.50'
+    error-min-amount: '<red>The minimum payment is <white><min></white>'
+    error-insufficient: '<red>You only have <white><balance></white>'
+    error-self: '<red>You cannot pay yourself'
+    no-players: '<prefix><red>There is nobody online to pay.'
+    sent: '<prefix><gray>You sent <green><amount></green> to <white><player></white>.'
+    received: '<prefix><gray>You received <green><amount></green> from <white><player></white>.'
+    failed: '<prefix><red>Payment failed: <white><reason></white>'
+  baltop:
+    title: '<dark_gray>Richest players'
+    entry-name: '<rank_color>#<rank> <white><player>'
+    entry-lore: ['<gray>Balance: <green><balance></green>']
+    self-name: '<gold>Your rank: <white><rank></white>'
+    self-lore:
+      - '<gray>Balance: <green><balance></green>'
+      - '<dark_gray>Updated <age>s ago'
+    unranked: 'unranked'
+    console-header: '<gold>Richest players <gray>(updated <age>s ago)'
+    console-line: '<gray>#<rank> <white><player></white> <green><balance>'
+  history:
+    title: '<dark_gray>Transaction history'
+    incoming-name: '<green>+<amount> <gray><type>'
+    outgoing-name: '<red>-<amount> <gray><type>'
+    set-name: '<yellow>=<amount> <gray><type>'
+    entry-lore:
+      - '<gray>From: <white><from></white>'
+      - '<gray>To: <white><to></white>'
+      - '<dark_gray><date>'
+    note-lore: '<gray>Note: <white><note></white>'
+    types:
+      PAY: 'Payment'
+      ADMIN_GIVE: 'Admin give'
+      ADMIN_TAKE: 'Admin take'
+      ADMIN_SET: 'Admin set'
+      PLUGIN_DEPOSIT: 'Deposit'
+      PLUGIN_WITHDRAW: 'Withdrawal'
+      STARTING_BALANCE: 'Starting balance'
+    server: 'Server'
+  eco:
+    given: '<prefix><gray>Gave <green><amount></green> to <white><player></white>. New balance: <green><balance></green>'
+    taken: '<prefix><gray>Took <green><amount></green> from <white><player></white>. New balance: <green><balance></green>'
+    set: '<prefix><gray>Set the balance of <white><player></white> to <green><balance></green>'
+    failed: '<prefix><red>Could not change the balance of <white><player></white>: <white><reason></white>'
+  reasons:
+    insufficient-funds: 'not enough money'
+    max-balance: 'the balance limit would be exceeded'
+    no-account: 'no account'
+    error: 'internal error'
