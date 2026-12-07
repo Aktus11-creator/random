@@ -231,10 +231,11 @@ public final class EconomyService {
             }
         }
         return db.supply(() -> {
-            if (!flushedBeforeSql(List.of(account))) {
-                return EconomyResult.fail(EconomyResult.Status.ERROR);
-            }
             synchronized (lock) {
+                // Same lock section as the loaded check: see flushedBeforeSql.
+                if (!flushedBeforeSql(List.of(account))) {
+                    return EconomyResult.fail(EconomyResult.Status.ERROR);
+                }
                 final Cell cell = loaded.get(account);
                 if (cell != null) {
                     setInMemory(account, cell, value, log);
@@ -364,10 +365,11 @@ public final class EconomyService {
 
     /** Database thread only. */
     private EconomyResult transferOnDatabaseThread(final List<Leg> legs, final PendingLog log) {
-        if (!flushedBeforeSql(legs.stream().map(Leg::account).toList())) {
-            return EconomyResult.fail(EconomyResult.Status.ERROR);
-        }
         synchronized (lock) {
+            // Same lock section as the loaded check: see flushedBeforeSql.
+            if (!flushedBeforeSql(legs.stream().map(Leg::account).toList())) {
+                return EconomyResult.fail(EconomyResult.Status.ERROR);
+            }
             if (allLoaded(legs)) {
                 // Every account became loaded while this was queued: plain in-memory rules.
                 return applyInMemory(legs, log);
@@ -437,21 +439,22 @@ public final class EconomyService {
     }
 
     /**
-     * Database thread only. An account that is dirty but no longer loaded (only possible after a failed flush)
-     * has a newer balance in memory than in the database. SQL must not run on such an account, or a later flush
+     * Database thread only. An account that is dirty but no longer loaded (changed in memory, then unloaded
+     * before its flush ran, or after a failed flush) has a newer balance in memory than in the database. SQL must not run on such an account, or a later flush
      * would overwrite the SQL result with the older value. So write those first; returns false if that fails.
      * Loaded accounts may be dirty at any time: the SQL path never reads them from the database.
      */
     private boolean flushedBeforeSql(final List<UUID> accounts) {
-        synchronized (lock) {
-            if (!hasUnloadedDirty(accounts)) {
-                return true;
-            }
+        // Caller holds the lock, and must keep holding it while it decides between the memory and SQL paths.
+        // Otherwise another thread could change an account in memory (marking it dirty) and unload it in
+        // between, and the SQL path would work on a stale database value that a later flush overwrites.
+        // Once unloaded and clean, an account stays clean: only loaded accounts are changed in memory, and only
+        // this (database) thread loads accounts.
+        if (!hasUnloadedDirty(accounts)) {
+            return true;
         }
-        flushNow();
-        synchronized (lock) {
-            return !hasUnloadedDirty(accounts);
-        }
+        flushNow(); // re-entrant; SQL under the lock, but this only happens right after an unload
+        return !hasUnloadedDirty(accounts);
     }
 
     /** Caller holds the lock. */
