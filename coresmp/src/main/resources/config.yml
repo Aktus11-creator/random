@@ -1,0 +1,68 @@
+# =============================================================================
+#  CoreSMP configuration
+#
+#  * Module toggles and storage settings need a full server restart.
+#  * Everything else is re-read by /coresmp reload.
+#  * Money values are written in normal currency units (e.g. 12.50). Internally
+#    CoreSMP stores money as whole cents, so at most 2 decimals are used.
+# =============================================================================
+config-version: 1
+
+# Turn whole modules on or off. A disabled module registers no commands,
+# listeners or Vault/PlaceholderAPI hooks.
+modules:
+  economy: true
+
+storage:
+  # sqlite (single file, zero setup) or mysql (also works with MariaDB)
+  type: sqlite
+  sqlite:
+    # Relative to plugins/CoreSMP/
+    file: data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: coresmp
+    username: root
+    password: ''
+    pool-size: 4
+    # Extra JDBC URL parameters
+    properties:
+      useSSL: 'false'
+      allowPublicKeyRetrieval: 'true'
+      characterEncoding: utf8
+
+menus:
+  # Minimum time between two button clicks of one player (anti spam / anti dupe).
+  click-cooldown-ms: 150
+
+dialogs:
+  # How long an opened dialog stays answerable. Older answers are rejected.
+  timeout-seconds: 300
+
+economy:
+  # Money a player gets the first time they ever join.
+  starting-balance: 100.00
+  # Hard cap for a single balance.
+  max-balance: 10000000000.00
+  currency:
+    symbol: '$'
+    # true = "12.50$", false = "$12.50"
+    symbol-after: false
+    name-singular: Dollar
+    name-plural: Dollars
+  pay:
+    min-amount: 0.01
+  baltop:
+    # How often the leaderboard is rebuilt from the database (includes offline players).
+    refresh-seconds: 60
+    # How many players the leaderboard keeps.
+    size: 100
+  history:
+    # How many recent transactions the wallet's history view shows.
+    size: 90
+  vault:
+    # Register as the Vault economy provider when Vault/VaultUnlocked is installed.
+    enabled: true
+    # Lowest, Low, Normal, High, Highest. Raise it if another economy plugin wins.
+    priority: High

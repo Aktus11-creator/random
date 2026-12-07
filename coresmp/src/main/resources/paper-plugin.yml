@@ -1,0 +1,47 @@
+name: CoreSMP
+version: '${version}'
+main: dev.aktus.coresmp.CoreSMP
+loader: dev.aktus.coresmp.CoreSMPLoader
+api-version: '26.3'
+description: Modular all-in-one SMP core (economy, homes, teleports, combat, shop, auctions, ...).
+authors: [ Aktus ]
+
+dependencies:
+  server:
+    # Optional: when present, CoreSMP registers itself as the Vault economy provider.
+    # VaultUnlocked keeps the plugin name "Vault" and serves the same legacy Economy API.
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  coresmp.admin:
+    description: Every CoreSMP admin permission.
+    default: op
+    children:
+      coresmp.command.reload: true
+      coresmp.economy.admin: true
+      coresmp.economy.balance.others: true
+  coresmp.command.reload:
+    description: Use /coresmp reload.
+    default: op
+  coresmp.economy.balance:
+    description: Open the wallet with /bal.
+    default: true
+  coresmp.economy.balance.others:
+    description: Look up another player's balance with /bal <player>.
+    default: op
+  coresmp.economy.baltop:
+    description: Open the balance leaderboard with /baltop.
+    default: true
+  coresmp.economy.pay:
+    description: Send money to other players from the wallet.
+    default: true
+  coresmp.economy.admin:
+    description: Use /eco give|take|set.
+    default: op
